@@ -1,0 +1,68 @@
+{
+  "name": "@rilaptra/tui",
+  "version": "1.0.0",
+  "description": "Zero-dependency terminal UI toolkit for Bun — interactive prompts, native OS notifications, progress bars, an editor, and more.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "example": "bun run examples/index.ts",
+    "example:confirm": "bun run examples/confirm.ts",
+    "example:text-prompt": "bun run examples/text-prompt.ts",
+    "example:select": "bun run examples/select.ts",
+    "example:multi-select": "bun run examples/multi-select.ts",
+    "example:autocomplete": "bun run examples/autocomplete.ts",
+    "example:tree-select": "bun run examples/tree-select.ts",
+    "example:command-palette": "bun run examples/command-palette.ts",
+    "example:editor": "bun run examples/editor.ts",
+    "example:spin-number": "bun run examples/spin-number.ts",
+    "example:progress-bar": "bun run examples/progress-bar.ts",
+    "example:notification": "bun run examples/notification.ts",
+    "assets": "bun run scripts/generate-assets.ts"
+  },
+  "keywords": [
+    "tui",
+    "cli",
+    "terminal",
+    "bun",
+    "prompt",
+    "components",
+    "zero-dependency",
+    "notification",
+    "toast",
+    "progress-bar",
+    "autocomplete",
+    "select",
+    "editor"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rilaptra/tui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rilaptra/tui/issues"
+  },
+  "homepage": "https://github.com/Rilaptra/tui#readme",
+  "author": "Rilaptra",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "typescript": "^5.9.2"
+  }
+}
