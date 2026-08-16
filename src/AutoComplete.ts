@@ -254,9 +254,7 @@ export class AutoComplete {
       } else {
         // "No match" feedback while the user has typed a token.
         if (this.activeToken.length > 0) {
-          linesToPrint.push(
-            c.dim(`  (no match for "${this.activeToken}")`),
-          );
+          linesToPrint.push(c.dim(`  (no match for "${this.activeToken}")`));
         }
       }
 

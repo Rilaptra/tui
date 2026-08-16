@@ -4,7 +4,7 @@
  * Run directly:  bun run examples/spin-number.ts
  * Run via menu:  bun run example
  */
-import { SpinNumber, c } from "../src/index";
+import { c, SpinNumber } from "../src/index";
 
 export async function run(): Promise<void> {
   console.log(c.dim("— SpinNumber: arrows spin (Shift = 10x), type digits,"));

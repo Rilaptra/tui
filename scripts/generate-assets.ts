@@ -5,9 +5,10 @@
  * `examples/assets/` using a minimal PNG encoder built on `node:zlib` —
  * no image libraries required. Run with `bun run assets`.
  */
-import { deflateSync } from "node:zlib";
+
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { deflateSync } from "node:zlib";
 
 /** CRC-32 lookup table (IEEE 802.3 polynomial). */
 const crcTable: number[] = (() => {
@@ -56,7 +57,9 @@ function encodePng(
     }
   }
 
-  const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const signature = Buffer.from([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+  ]);
 
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
@@ -103,7 +106,7 @@ writeFileSync(
 // Wide hero banner — orange-to-yellow gradient, used as the hero image.
 writeFileSync(
   join(outDir, "hero.png"),
-  encodePng(364, 180, (x, y) => {
+  encodePng(364, 180, (x) => {
     const t = x / 363;
     const r = Math.round(255 + (255 - 255) * t);
     const g = Math.round(82 + (217 - 82) * t);

@@ -4,11 +4,15 @@
  * Run directly:  bun run examples/tree-select.ts
  * Run via menu:  bun run example
  */
-import { TreeSelect, c } from "../src/index";
+import { c, TreeSelect } from "../src/index";
 
 export async function run(): Promise<void> {
   console.log(c.dim("— TreeSelect: j/k or arrows to move, l/right expands,"));
-  console.log(c.dim("  h/left collapses or jumps to parent, Space picks, Esc cancels —\n"));
+  console.log(
+    c.dim(
+      "  h/left collapses or jumps to parent, Space picks, Esc cancels —\n",
+    ),
+  );
 
   // 1. Single selection, directories only.
   const folder = await new TreeSelect({

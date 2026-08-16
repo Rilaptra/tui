@@ -4,22 +4,26 @@
  * Run directly:  bun run examples/text-prompt.ts
  * Run via menu:  bun run example
  */
-import { TextPrompt, c } from "../src/index";
+import { c, TextPrompt } from "../src/index";
 
 export async function run(): Promise<void> {
-  console.log(c.dim("— TextPrompt: type, navigate with ←/→/Home/End, Enter to submit —\n"));
+  console.log(
+    c.dim(
+      "— TextPrompt: type, navigate with ←/→/Home/End, Enter to submit —\n",
+    ),
+  );
 
   const name = await new TextPrompt({
     title: "Project name:",
     placeholder: "my-awesome-app",
-    validate: (v) =>
-      v.trim().length > 0 || "Name cannot be empty",
+    validate: (v) => v.trim().length > 0 || "Name cannot be empty",
   }).run();
 
   const version = await new TextPrompt({
     title: "Version:",
     initialValue: "1.0.0",
-    validate: (v) => /^\d+\.\d+\.\d+$/.test(v) || "Use semver format (e.g. 1.2.3)",
+    validate: (v) =>
+      /^\d+\.\d+\.\d+$/.test(v) || "Use semver format (e.g. 1.2.3)",
   }).run();
 
   const token = await new TextPrompt({

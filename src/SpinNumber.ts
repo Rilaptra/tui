@@ -164,9 +164,7 @@ export class SpinNumber {
       }
 
       // 3. Sidecar input buffer while typing.
-      const inputDisplay = this.isEditing
-        ? c.yellow(`  ${this.buffer}`)
-        : "";
+      const inputDisplay = this.isEditing ? c.yellow(`  ${this.buffer}`) : "";
 
       stdout.write(
         `${qMark}${title}  ${leftArr} ${valueDisplay}${unitStr} ${rightArr}${inputDisplay}`,

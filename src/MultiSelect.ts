@@ -229,9 +229,7 @@ export class MultiSelect<ValueType = string> {
         : c.cyan("? Select options:");
 
       const selectionInfo =
-        count > 0
-          ? c.green(` (${count} selected)`)
-          : c.dim(" (0 selected)");
+        count > 0 ? c.green(` (${count} selected)`) : c.dim(" (0 selected)");
 
       stdout.write(`${titleStr}${selectionInfo}\x1B[K\n`);
 
@@ -313,8 +311,7 @@ export class MultiSelect<ValueType = string> {
         stdout.write(`${c.red(` ⚠ ${errorMessage}`)}\x1B[K\n`);
       } else {
         stdout.write(
-          c.dim(" (Press <space> to select, <enter> to complete)") +
-            "\x1B[K\n",
+          c.dim(" (Press <space> to select, <enter> to complete)") + "\x1B[K\n",
         );
       }
 
@@ -407,9 +404,7 @@ export class MultiSelect<ValueType = string> {
             const preview =
               results.length > 0 ? c.green(results.join(", ")) : c.dim("None");
 
-            stdout.write(
-              `${c.cyan("? ")} ${c.bold(title)} ${preview}\n`,
-            );
+            stdout.write(`${c.cyan("? ")} ${c.bold(title)} ${preview}\n`);
 
             resolve(results);
             break;

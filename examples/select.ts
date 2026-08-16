@@ -4,12 +4,14 @@
  * Run directly:  bun run examples/select.ts
  * Run via menu:  bun run example
  */
-import { Select, c, type ColorResolver } from "../src/index";
+import { type ColorResolver, c, Select } from "../src/index";
 
 const risky: ColorResolver = (text) => c.redBold(text);
 
 export async function run(): Promise<void> {
-  console.log(c.dim("— Select: arrows/PageUp/PageDown to move, Enter to pick —\n"));
+  console.log(
+    c.dim("— Select: arrows/PageUp/PageDown to move, Enter to pick —\n"),
+  );
 
   // 1. Single column with descriptions, icons, and custom colors.
   const framework = await new Select<string>()

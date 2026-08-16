@@ -19,6 +19,9 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
+    "lint": "biome check --write .",
+    "lint:check": "biome check .",
+    "format": "biome format --write .",
     "example": "bun run examples/index.ts",
     "example:confirm": "bun run examples/confirm.ts",
     "example:text-prompt": "bun run examples/text-prompt.ts",
@@ -61,7 +64,11 @@
   "engines": {
     "bun": ">=1.1.0"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
+    "@biomejs/biome": "2.5.2",
     "@types/bun": "^1.3.14",
     "typescript": "^5.9.2"
   }

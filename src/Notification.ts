@@ -400,9 +400,7 @@ export class ToastBuilder {
    */
   updateProgress(value: number | "indeterminate", status?: string): this {
     if (!this.config.progress) {
-      throw new Error(
-        "Progress has not been set. Call .setProgress() first.",
-      );
+      throw new Error("Progress has not been set. Call .setProgress() first.");
     }
     this.config.progress.value = value;
     if (status) this.config.progress.status = status;

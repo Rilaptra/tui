@@ -17,6 +17,8 @@ bun run example   # poke at the components interactively
 
 | Command | Description |
 | --- | --- |
+| `bun run lint` | Lint + auto-fix with Biome |
+| `bun run lint:check` | Lint without fixing (what CI runs) |
 | `bun run typecheck` | TypeScript check (`tsc --noEmit`) |
 | `bun run test` | Run the `bun:test` suite |
 | `bun run build` | Emit `dist/` (JS + `.d.ts`) via `tsc` |
@@ -59,17 +61,47 @@ bun run example select        # etc.
 
 ## Releasing & publishing
 
-Publishing is maintained by the owner. Steps for reference:
+Releases are fully automated via GitHub Actions:
+
+1. **CI** ([ci.yml](.github/workflows/ci.yml)) runs Biome lint, `tsc`
+   typecheck, tests, and the build on every push to `main` and every PR.
+2. **Release** ([release.yml](.github/workflows/release.yml)) triggers on
+   pushes to `main`. When the `version` in `package.json` does not have a
+   matching `vX.Y.Z` tag yet, it:
+   - re-runs the quality gates,
+   - creates the tag and a GitHub Release (notes pulled from
+     `CHANGELOG.md`),
+   - publishes the package to **npmjs.org**,
+   - publishes the package to **GitHub Packages** (which makes it appear in
+     the repository's *Packages* sidebar).
+
+So cutting a release is:
 
 ```bash
-bun run build                   # produces dist/
-bun test                        # green?
-npm publish --access public     # scoped packages need --access public
+# 1. bump "version" in package.json
+# 2. add a "## [X.Y.Z] — YYYY-MM-DD" section to CHANGELOG.md
+# 3. commit and push to main — the workflow does the rest
 ```
 
-> `--access public` is required on the **first** publish of a scoped
-> package (`@rilaptra/*`); otherwise npm treats it as restricted. It can be
-> omitted once `"publishConfig": { "access": "public" }` is set or after
-> the first release.
+### One-time setup: the `NPM_TOKEN` secret
 
-Tag releases (`v1.2.3`) and add a `CHANGELOG.md` entry for every release.
+The npmjs.org publish step requires an **automation** access token stored
+as the `NPM_TOKEN` secret:
+
+1. Create a token at <npmjs.com> → *Access Tokens* → *Generate New Token*
+   → **Automation** (bypasses 2FA prompts in CI).
+2. Add it under the repository's *Settings → Secrets and variables →
+   Actions → Repository secrets* as `NPM_TOKEN`.
+
+Without the secret, the workflow still creates tags/releases and publishes
+to GitHub Packages, and prints a warning instead of failing.
+
+### Installing from GitHub Packages
+
+The npmjs.org version is canonical. If you specifically want the GitHub
+Packages mirror, point the scope at it in your `.npmrc`:
+
+```ini
+@rilaptra:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```

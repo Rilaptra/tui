@@ -4,7 +4,7 @@
  * Run directly:  bun run examples/progress-bar.ts
  * Run via menu:  bun run example
  */
-import { ProgressBar, c } from "../src/index";
+import { c, ProgressBar } from "../src/index";
 
 export async function run(): Promise<void> {
   const demo = async (

@@ -11,7 +11,7 @@
  * Run via menu:  bun run example
  */
 import { join } from "node:path";
-import { Notification, Select, ToastBuilder, c } from "../src/index";
+import { c, Notification, Select, ToastBuilder } from "../src/index";
 
 const ASSETS = join(import.meta.dir, "assets");
 
@@ -36,7 +36,9 @@ async function quickSend(): Promise<void> {
 async function fullConfig(): Promise<void> {
   explain("Full configuration — title, subtitle, app name, duration, sound.");
   console.log(c.dim('  The "subtitle" is rendered as attribution text at the'));
-  console.log(c.dim("  bottom of the toast; appName controls the sender name.\n"));
+  console.log(
+    c.dim("  bottom of the toast; appName controls the sender name.\n"),
+  );
 
   await ToastBuilder.create("3 files changed, 42 insertions, 0 deletions")
     .setTitle("Pull request merged")
@@ -53,8 +55,12 @@ async function fullConfig(): Promise<void> {
 async function buttons(): Promise<void> {
   explain("Buttons — protocol actions, styled buttons, context menu.");
   console.log(c.dim("  'View changes' and 'Dismiss' are regular buttons; the"));
-  console.log(c.dim("  Success/Critical styles color them green/red (Windows)."));
-  console.log(c.dim("  'Mute repo' is hidden in the toast's right-click menu.\n"));
+  console.log(
+    c.dim("  Success/Critical styles color them green/red (Windows)."),
+  );
+  console.log(
+    c.dim("  'Mute repo' is hidden in the toast's right-click menu.\n"),
+  );
 
   await ToastBuilder.create("main → feature/tui-extract has 1 conflict")
     .setTitle("Merge conflict detected")
@@ -76,7 +82,9 @@ async function buttons(): Promise<void> {
 async function liveProgress(): Promise<void> {
   explain("Live progress — the toast updates in place via a stable tag.");
   console.log(c.dim("  setTag() + repeated show() calls replace the existing"));
-  console.log(c.dim("  toast instead of stacking new ones. Watch the bar move!\n"));
+  console.log(
+    c.dim("  toast instead of stacking new ones. Watch the bar move!\n"),
+  );
 
   const toast = ToastBuilder.create("Starting download...")
     .setTitle("Downloading assets")
@@ -146,7 +154,9 @@ async function scenarios(): Promise<void> {
 async function images(): Promise<void> {
   explain("Images — hero banner, circular app logo, and inline images.");
   console.log(c.dim("  hero → wide banner on top; appLogoOverride → the icon"));
-  console.log(c.dim("  slot (croppable to a circle); inline → inside the body."));
+  console.log(
+    c.dim("  slot (croppable to a circle); inline → inside the body."),
+  );
   console.log(c.dim("  Assets are generated locally by `bun run assets`.\n"));
 
   await ToastBuilder.create(
@@ -167,7 +177,9 @@ async function images(): Promise<void> {
 async function headerGrouping(): Promise<void> {
   explain("Header grouping — related toasts collapse into one stack.");
   console.log(c.dim("  Three notifications sharing a header id will group"));
-  console.log(c.dim("  into a 'N new notifications' stack in Action Center.\n"));
+  console.log(
+    c.dim("  into a 'N new notifications' stack in Action Center.\n"),
+  );
 
   for (let i = 1; i <= 3; i++) {
     await ToastBuilder.create(`Review request #${i}: PR-${100 + i}`)
@@ -203,7 +215,15 @@ async function soundGallery(): Promise<void> {
   console.log(c.dim("  Windows supports 25+ ms-winsoundevent values; other"));
   console.log(c.dim("  platforms map them to the closest system sound.\n"));
 
-  const sounds = ["Default", "IM", "Mail", "Reminder", "SMS", "Alarm", "Call"] as const;
+  const sounds = [
+    "Default",
+    "IM",
+    "Mail",
+    "Reminder",
+    "SMS",
+    "Alarm",
+    "Call",
+  ] as const;
 
   for (const sound of sounds) {
     console.log(c.dim(`  ♪ ${sound}...`));
@@ -240,16 +260,48 @@ async function launchProtocol(): Promise<void> {
 type Scenario = { label: string; desc: string; fn: () => Promise<void> };
 
 const SCENARIOS: Scenario[] = [
-  { label: "Quick one-liner", desc: "Notification.show(string)", fn: quickSend },
-  { label: "Full configuration", desc: "title, subtitle, appName, duration, sound", fn: fullConfig },
-  { label: "Buttons & context menu", desc: "Success/Critical styles, right-click menu", fn: buttons },
-  { label: "Live progress updates", desc: "tag-based in-place toast updates", fn: liveProgress },
-  { label: "Alarm & incoming call", desc: "reminder / alarm / incomingCall scenarios", fn: scenarios },
-  { label: "Image placements", desc: "hero, circular logo, inline", fn: images },
-  { label: "Header grouping", desc: "collapse related toasts into a stack", fn: headerGrouping },
+  {
+    label: "Quick one-liner",
+    desc: "Notification.show(string)",
+    fn: quickSend,
+  },
+  {
+    label: "Full configuration",
+    desc: "title, subtitle, appName, duration, sound",
+    fn: fullConfig,
+  },
+  {
+    label: "Buttons & context menu",
+    desc: "Success/Critical styles, right-click menu",
+    fn: buttons,
+  },
+  {
+    label: "Live progress updates",
+    desc: "tag-based in-place toast updates",
+    fn: liveProgress,
+  },
+  {
+    label: "Alarm & incoming call",
+    desc: "reminder / alarm / incomingCall scenarios",
+    fn: scenarios,
+  },
+  {
+    label: "Image placements",
+    desc: "hero, circular logo, inline",
+    fn: images,
+  },
+  {
+    label: "Header grouping",
+    desc: "collapse related toasts into a stack",
+    fn: headerGrouping,
+  },
   { label: "Silent notification", desc: "setSound(null)", fn: silent },
   { label: "Sound gallery", desc: "tour of built-in sounds", fn: soundGallery },
-  { label: "Protocol launch", desc: "clickable toast that opens a URL", fn: launchProtocol },
+  {
+    label: "Protocol launch",
+    desc: "clickable toast that opens a URL",
+    fn: launchProtocol,
+  },
 ];
 
 /**
@@ -262,7 +314,9 @@ export async function run(): Promise<void> {
 
 async function main(): Promise<void> {
   console.log(c.bold("🔔 Notification showcase — @rilaptra/tui"));
-  console.log(c.dim("  Native toasts on Windows (full Toast API), macOS, and Linux."));
+  console.log(
+    c.dim("  Native toasts on Windows (full Toast API), macOS, and Linux."),
+  );
   console.log(c.dim("  Pick a scenario, watch your screen corners.\n"));
 
   while (true) {

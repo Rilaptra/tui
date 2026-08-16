@@ -25,11 +25,31 @@ describe("ANSI escape sequences", () => {
 describe("c color helpers", () => {
   test("every helper wraps text and resets", () => {
     const helpers = [
-      c.cyan, c.green, c.red, c.yellow, c.bold, c.dim, c.gray, c.white,
-      c.brightWhite, c.black, c.underline, c.bgGreen, c.bgRed, c.bgWhiteBlack,
-      c.bgBlueWhiteBold, c.bgBlackWhite, c.bgBlackCyan, c.bgBlack,
-      c.cyanBold, c.cyanDim, c.grayDim, c.boldWhite, c.yellowBold,
-      c.greenBold, c.redBold,
+      c.cyan,
+      c.green,
+      c.red,
+      c.yellow,
+      c.bold,
+      c.dim,
+      c.gray,
+      c.white,
+      c.brightWhite,
+      c.black,
+      c.underline,
+      c.bgGreen,
+      c.bgRed,
+      c.bgWhiteBlack,
+      c.bgBlueWhiteBold,
+      c.bgBlackWhite,
+      c.bgBlackCyan,
+      c.bgBlack,
+      c.cyanBold,
+      c.cyanDim,
+      c.grayDim,
+      c.boldWhite,
+      c.yellowBold,
+      c.greenBold,
+      c.redBold,
     ];
     for (const fn of helpers) {
       const out = fn("hi");

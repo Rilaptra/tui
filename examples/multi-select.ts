@@ -4,7 +4,7 @@
  * Run directly:  bun run examples/multi-select.ts
  * Run via menu:  bun run example
  */
-import { MultiSelect, c } from "../src/index";
+import { c, MultiSelect } from "../src/index";
 
 export async function run(): Promise<void> {
   console.log(c.dim("— MultiSelect: Space to toggle, Enter to submit —\n"));

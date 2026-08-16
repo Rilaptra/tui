@@ -1,5 +1,8 @@
 # @rilaptra/tui
 
+[![CI](https://github.com/Rilaptra/tui/actions/workflows/ci.yml/badge.svg)](https://github.com/Rilaptra/tui/actions/workflows/ci.yml)
+[![Release](https://github.com/Rilaptra/tui/actions/workflows/release.yml/badge.svg)](https://github.com/Rilaptra/tui/actions/workflows/release.yml)
+[![npm](https://img.shields.io/npm/v/@rilaptra/tui)](https://www.npmjs.com/package/@rilaptra/tui)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Runtime: Bun](https://img.shields.io/badge/Runtime-Bun-f9f1e0?logo=bun)](https://bun.sh)
 [![Dependencies: 0](https://img.shields.io/badge/Dependencies-0-brightgreen)](package.json)

@@ -28,7 +28,7 @@ export async function run(): Promise<void> {
     title: "Command (cmdline mode):",
     initialValue: "",
     separator: " ",
-    suggest: async (token, fullInput) => {
+    suggest: async (token) => {
       const commands = ["install", "update", "remove", "run", "test", "build"];
       if (token === "") return commands.slice(0, 5);
       return commands.filter((cmd) => cmd.startsWith(token));

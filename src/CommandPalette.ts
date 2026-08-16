@@ -90,9 +90,7 @@ export class CommandPalette {
         const item = this.filtered[i];
         const isSelected = i === this.selectedIndex;
         const icon = item.icon || "📄";
-        const label = isSelected
-          ? c.cyanBold(item.label)
-          : c.white(item.label);
+        const label = isSelected ? c.cyanBold(item.label) : c.white(item.label);
         const desc = item.description ? c.dim(` - ${item.description}`) : "";
         const pointer = isSelected ? c.cyan("❯ ") : "  ";
 

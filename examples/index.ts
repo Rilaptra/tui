@@ -8,7 +8,7 @@
  *
  * Each demo is also runnable on its own, e.g. `bun run example:editor`.
  */
-import { Select, c } from "../src/index";
+import { c, Select } from "../src/index";
 
 interface Demo {
   /** Menu label. */
@@ -22,17 +22,72 @@ interface Demo {
 }
 
 const DEMOS: Demo[] = [
-  { label: "Confirm", file: "confirm", desc: "Yes/No confirmation prompt", icon: "✅" },
-  { label: "TextPrompt", file: "text-prompt", desc: "text input, validation, passwords", icon: "⌨️" },
-  { label: "Select", file: "select", desc: "single-select menu, grids, pagination", icon: "🎯" },
-  { label: "MultiSelect", file: "multi-select", desc: "checklist with min-select validation", icon: "📋" },
-  { label: "AutoComplete", file: "autocomplete", desc: "token-aware live suggestions", icon: "💡" },
-  { label: "TreeSelect", file: "tree-select", desc: "interactive directory tree browser", icon: "🌲" },
-  { label: "CommandPalette", file: "command-palette", desc: "full-screen fuzzy command launcher", icon: "🖥️" },
-  { label: "Editor", file: "editor", desc: "full-screen multi-line text editor", icon: "📝" },
-  { label: "SpinNumber", file: "spin-number", desc: "numeric stepper with typing", icon: "🔢" },
-  { label: "ProgressBar", file: "progress-bar", desc: "styles, gradients, ETA", icon: "📊" },
-  { label: "Notification", file: "notification", desc: "full native toast showcase", icon: "🔔" },
+  {
+    label: "Confirm",
+    file: "confirm",
+    desc: "Yes/No confirmation prompt",
+    icon: "✅",
+  },
+  {
+    label: "TextPrompt",
+    file: "text-prompt",
+    desc: "text input, validation, passwords",
+    icon: "⌨️",
+  },
+  {
+    label: "Select",
+    file: "select",
+    desc: "single-select menu, grids, pagination",
+    icon: "🎯",
+  },
+  {
+    label: "MultiSelect",
+    file: "multi-select",
+    desc: "checklist with min-select validation",
+    icon: "📋",
+  },
+  {
+    label: "AutoComplete",
+    file: "autocomplete",
+    desc: "token-aware live suggestions",
+    icon: "💡",
+  },
+  {
+    label: "TreeSelect",
+    file: "tree-select",
+    desc: "interactive directory tree browser",
+    icon: "🌲",
+  },
+  {
+    label: "CommandPalette",
+    file: "command-palette",
+    desc: "full-screen fuzzy command launcher",
+    icon: "🖥️",
+  },
+  {
+    label: "Editor",
+    file: "editor",
+    desc: "full-screen multi-line text editor",
+    icon: "📝",
+  },
+  {
+    label: "SpinNumber",
+    file: "spin-number",
+    desc: "numeric stepper with typing",
+    icon: "🔢",
+  },
+  {
+    label: "ProgressBar",
+    file: "progress-bar",
+    desc: "styles, gradients, ETA",
+    icon: "📊",
+  },
+  {
+    label: "Notification",
+    file: "notification",
+    desc: "full native toast showcase",
+    icon: "🔔",
+  },
 ];
 
 /** Dynamically imports and runs a demo module. */
@@ -45,7 +100,11 @@ async function runDemo(demo: Demo): Promise<void> {
 
 async function main(): Promise<void> {
   console.log(c.bold("@rilaptra/tui — example gallery"));
-  console.log(c.dim("  Every component, one menu. Built with the library's own Select.\n"));
+  console.log(
+    c.dim(
+      "  Every component, one menu. Built with the library's own Select.\n",
+    ),
+  );
 
   // Direct invocation: `bun run example <name...>`
   const args = process.argv.slice(2).filter((a) => !a.startsWith("-"));
