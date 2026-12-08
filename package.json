@@ -1,6 +1,6 @@
 {
   "name": "@rilaptra/tui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency terminal UI toolkit for Bun — interactive prompts, native OS notifications, progress bars, an editor, and more.",
   "type": "module",
   "main": "./dist/index.js",
