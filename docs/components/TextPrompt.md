@@ -17,13 +17,13 @@ const apiKey = await new TextPrompt({
 
 ## Keyboard shortcuts
 
-| Key | Action |
-| --- | --- |
-| Printable keys | Insert at the cursor |
-| `Left` / `Right` / `Home` / `End` | Move the cursor |
-| `Backspace` / `Delete` | Delete before / after the cursor |
-| `Enter` | Validate and submit |
-| `Ctrl+C` | Exit the process |
+| Key                               | Action                           |
+| --------------------------------- | -------------------------------- |
+| Printable keys                    | Insert at the cursor             |
+| `Left` / `Right` / `Home` / `End` | Move the cursor                  |
+| `Backspace` / `Delete`            | Delete before / after the cursor |
+| `Enter`                           | Validate and submit              |
+| `Ctrl+C`                          | Exit the process                 |
 
 ## constructor
 
@@ -33,13 +33,13 @@ new TextPrompt(config: TextPromptConfig)
 
 ### TextPromptConfig
 
-| Property | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `title` | `string` | ✔ | — | The label displayed before the input |
-| `placeholder` | `string` | ✖ | — | Text shown while the input is empty |
-| `initialValue` | `string` | ✖ | `""` | Pre-filled value |
-| `validate` | `(value) => string \| boolean \| Promise<...>` | ✖ | — | Validation callback; `true` passes, a string is shown as the error |
-| `password` | `boolean` | ✖ | `false` | Masks input characters with `*` |
+| Property       | Type                                           | Required | Default | Description                                                        |
+| -------------- | ---------------------------------------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `title`        | `string`                                       | ✔        | —       | The label displayed before the input                               |
+| `placeholder`  | `string`                                       | ✖        | —       | Text shown while the input is empty                                |
+| `initialValue` | `string`                                       | ✖        | `""`    | Pre-filled value                                                   |
+| `validate`     | `(value) => string \| boolean \| Promise<...>` | ✖        | —       | Validation callback; `true` passes, a string is shown as the error |
+| `password`     | `boolean`                                      | ✖        | `false` | Masks input characters with `*`                                    |
 
 ## Methods
 
@@ -65,8 +65,9 @@ import { TextPrompt } from "@rilaptra/tui";
 const username = await new TextPrompt({
   title: "Username:",
   validate: async (value) => {
-    const taken = await fetch(`/api/users/${value}`)
-      .then((r) => r.status === 200);
+    const taken = await fetch(`/api/users/${value}`).then(
+      (r) => r.status === 200,
+    );
     return !taken || "That username is already taken";
   },
 }).run();

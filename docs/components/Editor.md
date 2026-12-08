@@ -18,19 +18,19 @@ const commitMessage = await new Editor({
 
 ## Keyboard shortcuts
 
-| Key | Action |
-| --- | --- |
-| Arrows / `Home` / `End` | Move the cursor |
-| `Ctrl` + `Left`/`Right` | Move word-wise |
-| `PageUp` / `PageDown` | Move 10 lines |
-| `Enter` | Split the line |
-| `Tab` | Insert two spaces |
-| `Backspace` | Delete backwards (joins lines at column 0) |
-| `Ctrl+W` / `Ctrl+Backspace` | Delete the word before the cursor |
-| `Delete` | Delete forwards (joins lines at line end) |
-| `Ctrl+Z` / `Ctrl+Y` | Undo / redo |
-| `Ctrl+S` | Save and return the content |
-| `Ctrl+C` | Exit the process |
+| Key                         | Action                                     |
+| --------------------------- | ------------------------------------------ |
+| Arrows / `Home` / `End`     | Move the cursor                            |
+| `Ctrl` + `Left`/`Right`     | Move word-wise                             |
+| `PageUp` / `PageDown`       | Move 10 lines                              |
+| `Enter`                     | Split the line                             |
+| `Tab`                       | Insert two spaces                          |
+| `Backspace`                 | Delete backwards (joins lines at column 0) |
+| `Ctrl+W` / `Ctrl+Backspace` | Delete the word before the cursor          |
+| `Delete`                    | Delete forwards (joins lines at line end)  |
+| `Ctrl+Z` / `Ctrl+Y`         | Undo / redo                                |
+| `Ctrl+S`                    | Save and return the content                |
+| `Ctrl+C`                    | Exit the process                           |
 
 ## constructor
 
@@ -40,11 +40,11 @@ new Editor(config: EditorConfig)
 
 ### EditorConfig
 
-| Property | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `title` | `string` | ✔ | — | Header bar title |
-| `initialValue` | `string` | ✖ | — | Initial content (split on `\n`) |
-| `placeholder` | `string` | ✖ | — | Shown when the buffer is one empty line |
+| Property       | Type     | Required | Default | Description                             |
+| -------------- | -------- | -------- | ------- | --------------------------------------- |
+| `title`        | `string` | ✔        | —       | Header bar title                        |
+| `initialValue` | `string` | ✖        | —       | Initial content (split on `\n`)         |
+| `placeholder`  | `string` | ✖        | —       | Shown when the buffer is one empty line |
 
 ## run()
 

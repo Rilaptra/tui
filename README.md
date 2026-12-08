@@ -21,20 +21,20 @@ A **zero-dependency terminal UI toolkit for [Bun](https://bun.sh)** — interact
 
 ## Components
 
-| Component | One-liner | Docs |
-| --- | --- | --- |
-| `Confirm` | Yes/No confirmation toggle | [docs/components/Confirm.md](docs/components/Confirm.md) |
-| `TextPrompt` | Text input with validation & password masking | [docs/components/TextPrompt.md](docs/components/TextPrompt.md) |
-| `Select` | Single-select menu with grids & pagination | [docs/components/Select.md](docs/components/Select.md) |
-| `MultiSelect` | Checklist with min-selection validation | [docs/components/MultiSelect.md](docs/components/MultiSelect.md) |
-| `AutoComplete` | Token-aware input with live suggestions | [docs/components/AutoComplete.md](docs/components/AutoComplete.md) |
-| `TreeSelect` | Interactive directory tree browser | [docs/components/TreeSelect.md](docs/components/TreeSelect.md) |
-| `CommandPalette` | Full-screen fuzzy command launcher | [docs/components/CommandPalette.md](docs/components/CommandPalette.md) |
-| `Editor` | Full-screen multi-line text editor | [docs/components/Editor.md](docs/components/Editor.md) |
-| `SpinNumber` | Numeric stepper with manual typing | [docs/components/SpinNumber.md](docs/components/SpinNumber.md) |
-| `ProgressBar` | Styled progress bar with gradients & ETA | [docs/components/ProgressBar.md](docs/components/ProgressBar.md) |
-| `Notification` / `ToastBuilder` | Cross-platform native OS notifications | [docs/components/Notification.md](docs/components/Notification.md) |
-| `core` (`ANSI`, `c`, `useInput`, ...) | Low-level primitives | [docs/components/core.md](docs/components/core.md) |
+| Component                             | One-liner                                     | Docs                                                                   |
+| ------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------- |
+| `Confirm`                             | Yes/No confirmation toggle                    | [docs/components/Confirm.md](docs/components/Confirm.md)               |
+| `TextPrompt`                          | Text input with validation & password masking | [docs/components/TextPrompt.md](docs/components/TextPrompt.md)         |
+| `Select`                              | Single-select menu with grids & pagination    | [docs/components/Select.md](docs/components/Select.md)                 |
+| `MultiSelect`                         | Checklist with min-selection validation       | [docs/components/MultiSelect.md](docs/components/MultiSelect.md)       |
+| `AutoComplete`                        | Token-aware input with live suggestions       | [docs/components/AutoComplete.md](docs/components/AutoComplete.md)     |
+| `TreeSelect`                          | Interactive directory tree browser            | [docs/components/TreeSelect.md](docs/components/TreeSelect.md)         |
+| `CommandPalette`                      | Full-screen fuzzy command launcher            | [docs/components/CommandPalette.md](docs/components/CommandPalette.md) |
+| `Editor`                              | Full-screen multi-line text editor            | [docs/components/Editor.md](docs/components/Editor.md)                 |
+| `SpinNumber`                          | Numeric stepper with manual typing            | [docs/components/SpinNumber.md](docs/components/SpinNumber.md)         |
+| `ProgressBar`                         | Styled progress bar with gradients & ETA      | [docs/components/ProgressBar.md](docs/components/ProgressBar.md)       |
+| `Notification` / `ToastBuilder`       | Cross-platform native OS notifications        | [docs/components/Notification.md](docs/components/Notification.md)     |
+| `core` (`ANSI`, `c`, `useInput`, ...) | Low-level primitives                          | [docs/components/core.md](docs/components/core.md)                     |
 
 ## Requirements
 

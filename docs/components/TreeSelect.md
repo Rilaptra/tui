@@ -17,15 +17,15 @@ const folder = await new TreeSelect({
 
 ## Keyboard shortcuts
 
-| Key | Action |
-| --- | --- |
-| `Up` / `k` · `Down` / `j` | Move the cursor |
-| `Right` / `l` | Expand the focused directory |
-| `Left` / `h` | Collapse, or jump to the parent |
-| `Space` | Toggle selection (multi mode) or pick (single mode) |
-| `Enter` | Submit (multi) · toggle a dir / pick a file (single) |
-| `Escape` | Cancel — resolves `null` |
-| `Ctrl+C` | Exit the process |
+| Key                       | Action                                               |
+| ------------------------- | ---------------------------------------------------- |
+| `Up` / `k` · `Down` / `j` | Move the cursor                                      |
+| `Right` / `l`             | Expand the focused directory                         |
+| `Left` / `h`              | Collapse, or jump to the parent                      |
+| `Space`                   | Toggle selection (multi mode) or pick (single mode)  |
+| `Enter`                   | Submit (multi) · toggle a dir / pick a file (single) |
+| `Escape`                  | Cancel — resolves `null`                             |
+| `Ctrl+C`                  | Exit the process                                     |
 
 ## constructor
 
@@ -35,13 +35,13 @@ new TreeSelect(config: TreeSelectConfig)
 
 ### TreeSelectConfig
 
-| Property | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `title` | `string` | ✔ | — | Heading above the tree |
-| `rootDir` | `string` | ✖ | `process.cwd()` | Tree root |
-| `maxDepth` | `number` | ✖ | `10` | Maximum expansion depth |
-| `onlyDirectories` | `boolean` | ✖ | `false` | Hide files entirely |
-| `multiSelect` | `boolean` | ✖ | `false` | Enable checkbox multi-select |
+| Property          | Type      | Required | Default         | Description                  |
+| ----------------- | --------- | -------- | --------------- | ---------------------------- |
+| `title`           | `string`  | ✔        | —               | Heading above the tree       |
+| `rootDir`         | `string`  | ✖        | `process.cwd()` | Tree root                    |
+| `maxDepth`        | `number`  | ✖        | `10`            | Maximum expansion depth      |
+| `onlyDirectories` | `boolean` | ✖        | `false`         | Hide files entirely          |
+| `multiSelect`     | `boolean` | ✖        | `false`         | Enable checkbox multi-select |
 
 Hidden entries (dotfiles) are always filtered out.
 

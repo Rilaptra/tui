@@ -18,13 +18,13 @@ const env = await new Select<string>()
 
 ## Keyboard shortcuts
 
-| Key | Action |
-| --- | --- |
-| `Up` / `Down` | Move one row |
-| `Left` / `Right` | Move one item |
-| `PageUp` / `PageDown` | Move one page |
-| `Enter` | Confirm the highlighted option |
-| `Ctrl+C` | Exit the process |
+| Key                   | Action                         |
+| --------------------- | ------------------------------ |
+| `Up` / `Down`         | Move one row                   |
+| `Left` / `Right`      | Move one item                  |
+| `PageUp` / `PageDown` | Move one page                  |
+| `Enter`               | Confirm the highlighted option |
+| `Ctrl+C`              | Exit the process               |
 
 ## constructor
 
@@ -34,33 +34,33 @@ new Select<ValueType = string>(config?: SelectConfig)
 
 ### SelectConfig
 
-| Property | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `title` | `string` | ✖ | — | The question above the menu |
-| `columns` | `number` | ✖ | `1` | Grid column count |
-| `clearOnSubmit` | `boolean` | ✖ | `true` | Clear the menu after selection |
-| `pageSize` | `number` | ✖ | `7` | Visible rows before pagination kicks in |
+| Property        | Type      | Required | Default | Description                             |
+| --------------- | --------- | -------- | ------- | --------------------------------------- |
+| `title`         | `string`  | ✖        | —       | The question above the menu             |
+| `columns`       | `number`  | ✖        | `1`     | Grid column count                       |
+| `clearOnSubmit` | `boolean` | ✖        | `true`  | Clear the menu after selection          |
+| `pageSize`      | `number`  | ✖        | `7`     | Visible rows before pagination kicks in |
 
 ## Builder methods
 
 All builder methods return `this` for chaining.
 
-| Method | Parameters | Description |
-| --- | --- | --- |
-| `title(text)` | `text: string` | Sets the title |
-| `columns(count)` | `count: number` | Sets the grid column count |
-| `pageSize(count)` | `count: number` | Sets the visible row limit |
-| `add(label, value, meta?)` | see below | Adds an option |
-| `separator(label?)` | `label: string` | Adds a non-selectable separator line |
+| Method                     | Parameters      | Description                          |
+| -------------------------- | --------------- | ------------------------------------ |
+| `title(text)`              | `text: string`  | Sets the title                       |
+| `columns(count)`           | `count: number` | Sets the grid column count           |
+| `pageSize(count)`          | `count: number` | Sets the visible row limit           |
+| `add(label, value, meta?)` | see below       | Adds an option                       |
+| `separator(label?)`        | `label: string` | Adds a non-selectable separator line |
 
 ### add() meta
 
-| Property | Type | Description |
-| --- | --- | --- |
-| `desc` | `string` | Description shown after the label (single-column only) |
-| `icon` | `string` | Custom icon replacing the default circle |
-| `color` | `ColorResolver` | Custom label colorizer (e.g. `c.redBold`) |
-| `disabled` | `boolean` | Skips the option during navigation |
+| Property   | Type            | Description                                            |
+| ---------- | --------------- | ------------------------------------------------------ |
+| `desc`     | `string`        | Description shown after the label (single-column only) |
+| `icon`     | `string`        | Custom icon replacing the default circle               |
+| `color`    | `ColorResolver` | Custom label colorizer (e.g. `c.redBold`)              |
+| `disabled` | `boolean`       | Skips the option during navigation                     |
 
 ## run()
 
@@ -76,14 +76,14 @@ Starts the prompt. **Returns:** the `value` of the chosen option.
 
 ### SelectOption\<ValueType\>
 
-| Property | Type | Description |
-| --- | --- | --- |
-| `label` | `string` | Display label |
-| `value` | `ValueType` | Returned value |
-| `description` | `string?` | Side description |
-| `icon` | `string?` | Custom icon |
-| `color` | `ColorResolver?` | Custom colorizer |
-| `disabled` | `boolean?` | Not selectable |
+| Property      | Type             | Description      |
+| ------------- | ---------------- | ---------------- |
+| `label`       | `string`         | Display label    |
+| `value`       | `ValueType`      | Returned value   |
+| `description` | `string?`        | Side description |
+| `icon`        | `string?`        | Custom icon      |
+| `color`       | `ColorResolver?` | Custom colorizer |
+| `disabled`    | `boolean?`       | Not selectable   |
 
 ### ColorResolver
 

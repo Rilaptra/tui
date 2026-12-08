@@ -21,15 +21,15 @@ const timeout = await new SpinNumber({
 
 ## Keyboard shortcuts
 
-| Key | Action |
-| --- | --- |
-| `Up` / `Right` | Increment by `step` |
-| `Down` / `Left` | Decrement by `step` |
+| Key              | Action                             |
+| ---------------- | ---------------------------------- |
+| `Up` / `Right`   | Increment by `step`                |
+| `Down` / `Left`  | Decrement by `step`                |
 | `Shift` + Arrows | Increment/decrement by `step × 10` |
-| `0-9` `-` `.` | Start/continue manual typing |
-| `Backspace` | Trim the typed buffer |
-| `Enter` | Commit and resolve |
-| `Ctrl+C` | Exit the process |
+| `0-9` `-` `.`    | Start/continue manual typing       |
+| `Backspace`      | Trim the typed buffer              |
+| `Enter`          | Commit and resolve                 |
+| `Ctrl+C`         | Exit the process                   |
 
 The `❮`/`❯` indicators dim when the value is at (or beyond reach of) the
 bounds; while typing, the last committed value dims and the buffer shows in
@@ -43,14 +43,14 @@ new SpinNumber(config: SpinConfig)
 
 ### SpinConfig
 
-| Property | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `title` | `string` | ✔ | — | Label before the value |
-| `min` | `number` | ✖ | — | Lowest allowed value |
-| `max` | `number` | ✖ | — | Highest allowed value |
-| `step` | `number` | ✖ | `1` | Step per arrow press |
-| `initial` | `number` | ✖ | `min ?? 0` | Starting value |
-| `unit` | `string` | ✖ | — | Suffix shown after the value (e.g. `"ms"`) |
+| Property  | Type     | Required | Default    | Description                                |
+| --------- | -------- | -------- | ---------- | ------------------------------------------ |
+| `title`   | `string` | ✔        | —          | Label before the value                     |
+| `min`     | `number` | ✖        | —          | Lowest allowed value                       |
+| `max`     | `number` | ✖        | —          | Highest allowed value                      |
+| `step`    | `number` | ✖        | `1`        | Step per arrow press                       |
+| `initial` | `number` | ✖        | `min ?? 0` | Starting value                             |
+| `unit`    | `string` | ✖        | —          | Suffix shown after the value (e.g. `"ms"`) |
 
 ## run()
 

@@ -23,14 +23,14 @@ const framework = await new AutoComplete({
 
 ## Keyboard shortcuts
 
-| Key | Action |
-| --- | --- |
-| `Tab` | Accept the highlighted suggestion into the active token |
-| `Up` / `Down` | Move the highlight (wraps around) |
-| `Left` / `Right` | Move the cursor within the input |
-| `Backspace` | Delete before the cursor |
-| `Enter` | Confirm (see `selectMode`) |
-| `Ctrl+C` | Exit the process |
+| Key              | Action                                                  |
+| ---------------- | ------------------------------------------------------- |
+| `Tab`            | Accept the highlighted suggestion into the active token |
+| `Up` / `Down`    | Move the highlight (wraps around)                       |
+| `Left` / `Right` | Move the cursor within the input                        |
+| `Backspace`      | Delete before the cursor                                |
+| `Enter`          | Confirm (see `selectMode`)                              |
+| `Ctrl+C`         | Exit the process                                        |
 
 ## constructor
 
@@ -40,14 +40,14 @@ new AutoComplete(config: AutoCompleteConfig)
 
 ### AutoCompleteConfig
 
-| Property | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `title` | `string` | ✔ | — | Label before the input |
-| `suggest` | `AutoCompleteSuggester` | ✔ | — | Suggestion provider |
-| `separator` | `string \| RegExp` | ✖ | `" "` | Token boundary |
-| `limit` | `number` | ✖ | `10` | Max rendered suggestions |
-| `initialValue` | `string` | ✖ | `""` | Pre-filled input |
-| `selectMode` | `boolean` | ✖ | `false` | `Enter` picks the highlight instead of the raw text |
+| Property       | Type                    | Required | Default | Description                                         |
+| -------------- | ----------------------- | -------- | ------- | --------------------------------------------------- |
+| `title`        | `string`                | ✔        | —       | Label before the input                              |
+| `suggest`      | `AutoCompleteSuggester` | ✔        | —       | Suggestion provider                                 |
+| `separator`    | `string \| RegExp`      | ✖        | `" "`   | Token boundary                                      |
+| `limit`        | `number`                | ✖        | `10`    | Max rendered suggestions                            |
+| `initialValue` | `string`                | ✖        | `""`    | Pre-filled input                                    |
+| `selectMode`   | `boolean`               | ✖        | `false` | `Enter` picks the highlight instead of the raw text |
 
 ### The two Enter behaviors
 

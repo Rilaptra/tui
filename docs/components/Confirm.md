@@ -17,12 +17,12 @@ const shouldDelete = await new Confirm({
 
 ## Keyboard shortcuts
 
-| Key | Action |
-| --- | --- |
-| `Left` / `Right` / `Tab` | Toggle between Yes and No |
-| `y` / `n` | Select Yes / No directly |
-| `Enter` | Confirm the highlighted answer |
-| `Ctrl+C` | Exit the process |
+| Key                      | Action                         |
+| ------------------------ | ------------------------------ |
+| `Left` / `Right` / `Tab` | Toggle between Yes and No      |
+| `y` / `n`                | Select Yes / No directly       |
+| `Enter`                  | Confirm the highlighted answer |
+| `Ctrl+C`                 | Exit the process               |
 
 ## constructor
 
@@ -32,10 +32,10 @@ new Confirm(config: ConfirmConfig)
 
 ### ConfirmConfig
 
-| Property | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `title` | `string` | ✔ | — | The question displayed next to the toggle |
-| `initialValue` | `boolean` | ✖ | `false` | The initially highlighted answer |
+| Property       | Type      | Required | Default | Description                               |
+| -------------- | --------- | -------- | ------- | ----------------------------------------- |
+| `title`        | `string`  | ✔        | —       | The question displayed next to the toggle |
+| `initialValue` | `boolean` | ✖        | `false` | The initially highlighted answer          |
 
 ## Methods
 

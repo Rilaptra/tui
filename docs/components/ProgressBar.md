@@ -27,29 +27,29 @@ new ProgressBar(config: ProgressBarConfig)
 
 ### ProgressBarConfig
 
-| Property | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `total` | `number` | ✔ | — | The value representing 100% |
-| `width` | `number` | ✖ | `30` | Bar width in characters |
-| `title` | `string` | ✖ | `"Processing"` | Label before the bar |
-| `style` | `"solid" \| "blocks" \| "dots"` | ✖ | `"solid"` | Bar fill characters (`───`, `▓░`, `●○`) |
-| `barColor` | `string \| "gradient"` | ✖ | `"cyan"` | Any CSS color, or `"gradient"` |
-| `fillColor` | `string` | ✖ | `"#3a3a3a"` | Color of the unfilled portion |
-| `textColor` | `string` | ✖ | `"#ffffff"` | Color of title/count/percentage |
-| `showCount` | `boolean` | ✖ | `true` | Show `current/total` |
-| `showPercentage` | `boolean` | ✖ | `true` | Show the percentage |
-| `showETA` | `boolean` | ✖ | `true` | Show elapsed/ETA |
-| `gradientStart` | `string` | ✖ | `"#ff520d"` | Gradient start (with `barColor: "gradient"`) |
-| `gradientEnd` | `string` | ✖ | `"#ffd900"` | Gradient end |
+| Property         | Type                            | Required | Default        | Description                                  |
+| ---------------- | ------------------------------- | -------- | -------------- | -------------------------------------------- |
+| `total`          | `number`                        | ✔        | —              | The value representing 100%                  |
+| `width`          | `number`                        | ✖        | `30`           | Bar width in characters                      |
+| `title`          | `string`                        | ✖        | `"Processing"` | Label before the bar                         |
+| `style`          | `"solid" \| "blocks" \| "dots"` | ✖        | `"solid"`      | Bar fill characters (`───`, `▓░`, `●○`)      |
+| `barColor`       | `string \| "gradient"`          | ✖        | `"cyan"`       | Any CSS color, or `"gradient"`               |
+| `fillColor`      | `string`                        | ✖        | `"#3a3a3a"`    | Color of the unfilled portion                |
+| `textColor`      | `string`                        | ✖        | `"#ffffff"`    | Color of title/count/percentage              |
+| `showCount`      | `boolean`                       | ✖        | `true`         | Show `current/total`                         |
+| `showPercentage` | `boolean`                       | ✖        | `true`         | Show the percentage                          |
+| `showETA`        | `boolean`                       | ✖        | `true`         | Show elapsed/ETA                             |
+| `gradientStart`  | `string`                        | ✖        | `"#ff520d"`    | Gradient start (with `barColor: "gradient"`) |
+| `gradientEnd`    | `string`                        | ✖        | `"#ffd900"`    | Gradient end                                 |
 
 ## Methods
 
-| Method | Signature | Description |
-| --- | --- | --- |
-| `start` | `start(): void` | Renders the bar at 0% |
-| `update` | `update(current: number): void` | Sets the progress (clamped to `total`) |
-| `increment` | `increment(amount?: number): void` | Advances by `amount` (default `1`) |
-| `stop` | `stop(message?: string, success?: boolean): void` | Completes the bar and optionally prints a `✔`/`✖` summary |
+| Method      | Signature                                         | Description                                               |
+| ----------- | ------------------------------------------------- | --------------------------------------------------------- |
+| `start`     | `start(): void`                                   | Renders the bar at 0%                                     |
+| `update`    | `update(current: number): void`                   | Sets the progress (clamped to `total`)                    |
+| `increment` | `increment(amount?: number): void`                | Advances by `amount` (default `1`)                        |
+| `stop`      | `stop(message?: string, success?: boolean): void` | Completes the bar and optionally prints a `✔`/`✖` summary |
 
 ## Example
 

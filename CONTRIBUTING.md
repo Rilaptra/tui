@@ -15,15 +15,15 @@ bun run example   # poke at the components interactively
 
 ## Development commands
 
-| Command | Description |
-| --- | --- |
-| `bun run lint` | Lint + auto-fix with Biome |
-| `bun run lint:check` | Lint without fixing (what CI runs) |
-| `bun run typecheck` | TypeScript check (`tsc --noEmit`) |
-| `bun run test` | Run the `bun:test` suite |
-| `bun run build` | Emit `dist/` (JS + `.d.ts`) via `tsc` |
-| `bun run example` | Interactive example gallery |
-| `bun run assets` | Regenerate the example PNG assets |
+| Command              | Description                           |
+| -------------------- | ------------------------------------- |
+| `bun run lint`       | Lint + auto-fix with Biome            |
+| `bun run lint:check` | Lint without fixing (what CI runs)    |
+| `bun run typecheck`  | TypeScript check (`tsc --noEmit`)     |
+| `bun run test`       | Run the `bun:test` suite              |
+| `bun run build`      | Emit `dist/` (JS + `.d.ts`) via `tsc` |
+| `bun run example`    | Interactive example gallery           |
+| `bun run assets`     | Regenerate the example PNG assets     |
 
 ## Code conventions
 
@@ -73,7 +73,7 @@ Releases are fully automated via GitHub Actions:
      `CHANGELOG.md`),
    - publishes the package to **npmjs.org**,
    - publishes the package to **GitHub Packages** (which makes it appear in
-     the repository's *Packages* sidebar).
+     the repository's _Packages_ sidebar).
 
 So cutting a release is:
 
@@ -88,10 +88,10 @@ So cutting a release is:
 The npmjs.org publish step requires an **automation** access token stored
 as the `NPM_TOKEN` secret:
 
-1. Create a token at <npmjs.com> → *Access Tokens* → *Generate New Token*
+1. Create a token at <npmjs.com> → _Access Tokens_ → _Generate New Token_
    → **Automation** (bypasses 2FA prompts in CI).
-2. Add it under the repository's *Settings → Secrets and variables →
-   Actions → Repository secrets* as `NPM_TOKEN`.
+2. Add it under the repository's _Settings → Secrets and variables →
+   Actions → Repository secrets_ as `NPM_TOKEN`.
 
 Without the secret, the workflow still creates tags/releases and publishes
 to GitHub Packages, and prints a warning instead of failing.
